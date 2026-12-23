@@ -1,1615 +1,227 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BTY4DX5FRR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <!-- Google Analytics y Google Tag Manager: se conservan los IDs del sitio original. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTY4DX5FRR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BTY4DX5FRR');
+  </script>
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-M3R26DV2');
+  </script>
 
-  gtag('config', 'G-BTY4DX5FRR');
-
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mis Perfumes</title>
-
-<style>
-:root{
-  --bg:#0b0d12; --card:#121826; --text:#e9eefc; --muted:#a9b4d0;
-  --accent:#6ee7ff; --border:rgba(255,255,255,.12);
-}
-*{box-sizing:border-box}
-
-body{
-  
-  margin:0; font-family:system-ui,Segoe UI,Arial;
-  background:linear-gradient(180deg,#080a10,#0b0d12);
-  color:var(--text);
-}
-
-.wrap{max-width:1050px;margin:0 auto;padding:18px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  overflow:hidden;
-  cursor:pointer;
-  max-width:260px;
-  margin:0 auto;
-  position:relative;
-  transition:transform .2s ease, box-shadow .2s ease;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp .5s ease forwards;
-}
-@keyframes fadeUp{
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-.card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 14px 30px rgba(0,0,0,.35);
-}
-.card:active{
-  transform: scale(0.97);
-}
-
-.card.agotado{
-  cursor:not-allowed;
-}
-.card.agotado::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.35);
-}
-.card:hover .img img{
-  transform: scale(1.08);
-}
-.agotado-badge{
-  position:absolute;
-  top:10px;
-  left:10px;
-  background:#e11d48;
-  color:#fff;
-  font-size:12px;
-  font-weight:800;
-  padding:4px 8px;
-  border-radius:999px;
-  z-index:2;
-}
-.img{
-  width:100%;
-  height:260px;           /* ALTURA FIJA */
-  background:#0f1422;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:14px;
-}
-
-.img img{
-  width:100%;
-  height:100%;
-  object-fit:cover;       /* CLAVE */
-  border-radius:12px;
-  transition: transform .3s ease;
-}
-
-.content{padding:10px}
-.name{font-weight:700;text-align:center}
-
-/* MODAL */
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:1000;
-}
-.modal.show{display:flex}
-.modal-box{
-  background:var(--card);
-  width:92%;
-  max-width:520px;
-  padding:18px;
-  border-radius:16px;
-  position:relative;
-}
-.close{
-  position:absolute;
-  top:10px;
-  right:12px;
-  background:none;
-  border:none;
-  color:white;
-  font-size:18px;
-  cursor:pointer;
-}
-.detail-img{
-  width:100%;
-  max-height:340px;
-  object-fit:contain;
-  margin:12px 0;
-  cursor:zoom-in;
-}
-.muted{color:var(--muted);font-size:13px}
-
-/* ML */
-.ml-options button.active{
-  box-shadow: 0 0 0 2px rgba(110,231,255,.4);
-}
-.ml-options button{
-  padding:8px 14px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  background:none;
-  color:var(--text);
-  cursor:pointer;
-  font-weight:600;
-}
-.ml-options button.active{
-  background:rgba(110,231,255,.2);
-  border-color:rgba(110,231,255,.6);
-}
-
-/* PRECIOS */
-.prices{margin-top:8px}
-.price-decants{font-size:18px;font-weight:800}
-.price-full{font-size:13px;color:var(--muted)}
-
-.btn{
-  display:block;
-  margin-top:14px;
-  padding:12px;
-  text-align:center;
-  border-radius:12px;
-  border:1px solid rgba(110,231,255,.35);
-  background:rgba(110,231,255,.12);
-  color:var(--text);
-  text-decoration:none;
-  font-weight:700;
-}
-.btn.disabled{
-  opacity:.5;
-  pointer-events:none;
-}
-
-/* LIGHTBOX */
-.img-viewer{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.9);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2000;
-}
-.img-viewer.show{display:flex}
-.img-viewer img{
-  max-width:90%;
-  max-height:90%;
-  object-fit:contain;
-  border-radius:12px;
-}
-.img-close{
-  position:absolute;
-  top:20px;
-  right:20px;
-  background:none;
-  border:none;
-  color:white;
-  font-size:24px;
-  cursor:pointer;
-}
-/* ===== HEADER PROFESIONAL ===== */
-.top{
-  position:sticky;
-  top:0;
-  z-index:900;
-  background:#0b0d12;
-  border-bottom:1px solid var(--border);
-  padding:14px;
-  text-align:center;
-}
-.top h1{
-  margin:0;
-  font-size:20px;
-}
-.top p{
-  margin:4px 0 0;
-  color:var(--muted);
-  font-size:13px;
-}
-/* ===== WHATSAPP FLOTANTE ===== */
-.wa-fixed{
-  position:fixed;
-  bottom:18px;
-  right:18px;
-  background:#22c55e;
-  color:white;
-  padding:14px 18px;
-  border-radius:999px;
-  text-decoration:none;
-  font-weight:800;
-  box-shadow:0 10px 25px rgba(0,0,0,.4);
-  z-index:1500;
-}
-/* ===== FOOTER ===== */
-.footer{
-  text-align:center;
-  padding:30px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
-.modal-box{
-  animation: pop .25s ease;
-}
-
-@keyframes pop{
-  from{
-    transform: scale(.9);
-    opacity:0;
-  }
-  to{
-    transform: scale(1);
-    opacity:1;
-  }
-}
-.ml-options button{
-  transition: transform .15s ease, background .2s;
-}
-
-.ml-options button:active{
-  transform: scale(.92);
-}
-.btn:not(.disabled):hover{
-  box-shadow: 0 0 0 rgba(110,231,255,.7);
-  animation: glow 1.4s infinite;
-}
-
-@keyframes glow{
-  0%{ box-shadow:0 0 0 rgba(110,231,255,.7); }
-  70%{ box-shadow:0 0 25px rgba(110,231,255,.2); }
-  100%{ box-shadow:0 0 0 rgba(110,231,255,0); }
-}
-.wa-fixed{
-  animation: float 2.5s ease-in-out infinite;
-}
-
-@keyframes float{
-  0%,100%{ transform:translateY(0); }
-  50%{ transform:translateY(-6px); }
-}
-.card.agotado:hover{
-  transform:none;
-  box-shadow:none;
-}
-/* ===== MEJORA VISTA MÓVIL ===== */
-@media (max-width: 600px){
-
-  .grid{
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .card{
-    max-width: 100%;
-    border-radius: 12px;
-  }
-
-  .img{
-    height: 180px; /* imagen más baja */
-    padding: 10px;
-  }
-
-  .name{
-    font-size: 14px;
-    line-height: 1.2;
-  }
-
-  .content{
-    padding: 8px;
-  }
-
-  .agotado-badge{
-    font-size: 10px;
-    padding: 3px 6px;
-  }
-
-  .wa-fixed{
-    padding: 12px 14px;
-    font-size: 14px;
-  }
-}
-.price-from{
-  margin-top: 4px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  font-size: 12px;
-}
-/* ===== SKELETON LOADER ===== */
-.skeleton{
-  background: var(--card);
-  border-radius: 14px;
-  padding: 10px;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.skeleton-img{
-  height: 180px;
-  background: #1f2937;
-  border-radius: 12px;
-  margin-bottom: 10px;
-}
-
-.skeleton-text{
-  height: 14px;
-  background: #1f2937;
-  border-radius: 6px;
-  margin: 6px auto;
-  width: 80%;
-}
-
-.skeleton-price{
-  height: 12px;
-  background: #1f2937;
-  border-radius: 6px;
-  width: 40%;
-  margin: 6px auto;
-}
-
-@keyframes pulse{
-  0%{ opacity: .6; }
-  50%{ opacity: 1; }
-  100%{ opacity: .6; }
-}
-/* ===== INDICADOR CLICK CARD ===== */
-.card::before{
-  content: "Ver detalles";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0,0,0,.45);
-  color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  opacity: 0;
-  transition: opacity .25s ease;
-  z-index: 5;              /* 👈 MUY IMPORTANTE */
-  pointer-events: none;
-}
-
-.card:hover::before,
-.card:active::before,
-.card:focus-within::before{
-  opacity: 1;
-}
-
-/* No mostrar en agotados */
-.card.agotado::before{
-  display: none;
-}
-/* Quitar highlight azul en móvil */
-*{
-  -webkit-tap-highlight-color: transparent;
-}
-.card{
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Mobile */
-@media(max-width:600px){
-  .hero-box h2{ font-size: 22px; }
-  .hero-price{ font-size: 20px; }
-}
-@keyframes softBlink {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.02);
-  }
-}
-
-.blink-offer {
-  animation: softBlink 1.6s ease-in-out infinite;
-}
-/* ===== RESEÑAS ===== */
-.review-card{
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform .2s ease;
-}
-
-.review-card:hover{
-  transform: translateY(-4px);
-}
-
-.review-card img{
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-}
-.review-card{
-  max-width: 260px;
-  aspect-ratio: 3 / 4;
-  background: #0f1115;
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0,0,0,.45);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.review-card:hover{
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0,0,0,.6);
-}
-
-.review-card img{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.separator{
-  grid-column: 1 / -1;
-  text-align: center;
-  margin: 30px 0 14px;
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: .08em;
-  color: var(--accent);
-  position: relative;
-}
-
-.separator::before,
-.separator::after{
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 35%;
-  height: 1px;
-  background: var(--border);
-}
-
-.separator::before{ left: 0; }
-.separator::after{ right: 0; }
-/* ===== SEPARADOR NICHO PREMIUM ===== */
-.separator-nicho{
-  grid-column: 1 / -1;
-  margin: 32px 0 18px;
-  padding: 16px;
-  text-align: center;
-  border-radius: 18px;
-  background: linear-gradient(
-    135deg,
-    rgba(255,215,0,.15),
-    rgba(255,255,255,.05)
-  );
-  border: 1px solid rgba(255,215,0,.35);
-  box-shadow: 0 10px 30px rgba(0,0,0,.45);
-}
-
-.separator-nicho h3{
-  margin: 0;
-  font-size: 16px;
-  letter-spacing: .15em;
-  font-weight: 900;
-  color: #ffd700;
-}
-
-.separator-nicho p{
-  margin: 6px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.card.nicho{
-  border: 1px solid rgba(255,215,0,.45);
-}
-/* ===== SETS DISPONIBLES ===== */
-.sets-title{
-  text-align:center;
-  font-weight:900;
-  font-size:18px;
-  margin:20px 0;
-  color:#ffd700;
-  letter-spacing:.1em;
-  animation: softBlink 2s infinite;
-}
-
-.sets-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:16px;
-}
-
-.set-card{
-  background:linear-gradient(135deg,#1a1f2e,#121826);
-  border:2px solid #ffd700;
-  border-radius:18px;
-  padding:16px;
-  text-align:center;
-  box-shadow:0 20px 40px rgba(0,0,0,.6);
-  position:relative;
-  overflow:hidden;
-  transition:transform .25s ease;
-}
-
-.set-card:hover{
-  transform:translateY(-6px);
-}
-
-.set-card img{
-  width:100%;
-  max-height:260px;
-  object-fit:contain;
-  margin-bottom:10px;
-}
-
-.set-name{
-  font-weight:800;
-  font-size:16px;
-  margin-bottom:6px;
-}
-
-.set-old{
-  text-decoration:line-through;
-  color:#ff4d4d;
-  font-weight:700;
-  font-size:14px;
-}
-
-.set-new{
-  font-size:22px;
-  font-weight:900;
-  color:#22c55e;
-  margin-top:4px;
-}
-
-.set-discount{
-  position:absolute;
-  top:12px;
-  right:12px;
-  background:#e11d48;
-  color:white;
-  font-size:12px;
-  font-weight:900;
-  padding:4px 8px;
-  border-radius:999px;
-}
-
-.set-btn{
-  display:block;
-  margin-top:12px;
-  padding:10px;
-  border-radius:12px;
-  background:#22c55e;
-  color:white;
-  text-decoration:none;
-  font-weight:800;
-}
-
-
-
-
-
-
-
-
-</style>
-<!-- Google Tag Manager -->
-<script>
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-M3R26DV2');
-</script>
-<!-- End Google Tag Manager -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Descubre fragancias de diseñador, árabes y de nicho en decants. Elige tu presentación y realiza tu pedido por WhatsApp con ESSENZ DECANTS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ESSENZ DECANTS | Encuentra tu próxima esencia">
+  <meta property="og:description" content="Fragancias de diseñador, árabes y de nicho en decants. Explora el catálogo y pide por WhatsApp.">
+  <meta property="og:image" content="img/Layton.webp">
+  <title>ESSENZ DECANTS | Encuentra tu próxima esencia</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
 </head>
-
 <body>
+  <noscript>
+    <div class="noscript-message">Activa JavaScript para explorar el catálogo y preparar tu pedido.</div>
+  </noscript>
 
-  <!-- ===== HEADER PROFESIONAL ===== -->
-<header class="top">
-  <h1>Perfumería</h1>
-  <p>Decants y perfumes originales</p>
-</header>
+  <a class="skip-link" href="#catalogo">Ir al catálogo</a>
 
-
-
-
-
-
-<!-- ===== SETS DISPONIBLES ===== -->
-<section class="wrap" id="setsSection">
-
-
-  <div class="sets-grid" id="setsGrid"></div>
-
-</section>
-
-<div class="wrap">
-  <div id="grid" class="grid"></div>
-</div>
-
-<div id="modal" class="modal">
-  <div class="modal-box">
-    <button class="close" onclick="closeDetail()">✕</button>
-    <div id="modalContent"></div>
+  <div class="announcement-bar">
+    <span class="announcement-dot" aria-hidden="true"></span>
+    <p>Tu próxima fragancia está más cerca de lo que imaginas</p>
+    <span class="announcement-side">ESSENZ DECANTS · PERFUMERÍA EN DECANTS</span>
   </div>
-</div>
 
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="ESSENZ DECANTS, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 3.5 36.5 13v14L20 36.5 3.5 27V13L20 3.5Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M13 27V13h3.2l7.6 9.1V13H27v14h-3.1l-7.7-9.2V27H13Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark"><strong>ESSENZ</strong><small>DECANTS</small></span>
+    </a>
 
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Fragancias</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#como-pedir">Cómo pedir</a>
+    </nav>
 
+    <button class="cart-trigger" id="openCartButton" type="button" aria-label="Abrir mi selección">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="19" r="1.3"/><circle cx="18" cy="19" r="1.3"/></svg>
+      <span>Mi selección</span>
+      <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+  </header>
 
-<div id="imgViewer" class="img-viewer" onclick="closeImage()">
-  <button class="img-close" onclick="closeImage()">✕</button>
-  <img id="imgViewerContent">
-</div>
-
-<script>
-const WHATSAPP_NUMBER = "527671033923";
-
-const perfumes = [
-    {
-    nombre: "Layton Parfums de Marly",
-    marca: "Parfums de Marly",
-    genero: "Hombre",
-    tipo: "nicho",
-    imagen: "img/Layton.png",
-    imagenDetalle: "img/Laytond.png",
-    decants: { "3":200,"5":300, "10":500 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre:"Miss Dior Eau de Parfum",
-    marca: "Dior",
-    genero: "Mujer",
-    tipo: "designer",
-    imagen: "img/missd.png",
-    imagenDetalle: "img/missdd.png",
-    decants: { "3":160,"5":230, "10":400 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  
-  {
-    nombre:"MYSLF Eau de Parfum",
-    marca: "Yves Saint Laurent",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/ys.png",
-    imagenDetalle: "img/ysd.png",
-    decants: { "3":140,"5":200, "10":350 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  
-  {
-    nombre:" YSL Y Le Parfum",
-    marca: "Yves Saint Laurent",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/yy.png",
-    imagenDetalle: "img/yyd.png",
-    decants: { "3":120,"5":180, "10":340 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Valentino Uomo Born In Roma Coral Fantasy",
-    marca: "Valentino",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/vcf.png",
-    imagenDetalle: "img/vcfd.png",
-    decants: { "3":120,"5":180, "10":340 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Valentino Uomo Born In Roma",
-    marca: "Valentino",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/valeedt.png",
-    imagenDetalle: "img/valeedtd.png",
-    decants: { "3":120,"5":180, "10":340 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Acqua di Giò Parfum",
-    marca: "Giorgio Armani",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/adp.png",
-    imagenDetalle: "img/adpd.png",
-    decants: { "3":120,"5":180, "10":340 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  
-  {
-    nombre: "Acqua di Gió Profundo Parfum",
-    marca: "Giorgio Armani",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/adpp.png",
-    imagenDetalle: "img/aqdppd.png",
-    decants: { "3":100,"5":150, "10":280 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Invictus Victory Elixir",
-    marca: "Paco Rabanne",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/invicd.png",
-    imagenDetalle: "img/invic.png",
-    decants: { "3":100,"5":150, "10":280 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Scandal Pour Homme Absolu",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/sca.png",
-    imagenDetalle: "img/scad.png",
-    decants: { "3":110,"5":160, "10":300 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-    {
-    nombre: "Scandal Pour Homme Le Parfum",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/slp.png",
-    imagenDetalle: "img/slpd.png",
-    decants: { "3":100,"5":150, "10":280 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponibleHasta: "2026-02-07 18:00",
-    disponible: true,
-    visible: false
-  },
-
-  {
-    nombre: "Le Beau Le Parfum ",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/lbau.png",
-    imagenDetalle: "img/lbaud.png",
-    decants: { "3":110,"5":160, "10":300 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-
-  {
-    nombre: "Le Male Elixir",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/elixirx.png",
-    imagenDetalle: "img/elixird.png",
-    decants: { "3":110,"5":160, "10":300 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-  {
-    nombre: "Ultra Male",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/ultra.png",
-    imagenDetalle: "img/ultrad.png",
-    decants: { "3":100,"5":140, "10":250 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Le Beau Paradise Garden",
-    marca: "Jean Paul Gaultier",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/lebeau-card.png",
-    imagenDetalle: "img/lebeau-detalle.png",
-    decants: { "5":140, "10":250 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-   {
-    nombre: "Azzaro The Most Wanted Intense",
-    marca: "Azzaro",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/az.png",
-    imagenDetalle: "img/azd.png",
-    decants: { "5":120, "10":200 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-   {
-    nombre: "Versace Eros Energy",
-    marca: "Versace",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/ee.png",
-    imagenDetalle: "img/eed.png",
-    decants: { "5":140, "10":240 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Versace Eros Flame",
-    marca: "Versace",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/ef.png",
-    imagenDetalle: "img/efd.png",
-    decants: { "3":90,"5":130, "10":240 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Versace Eros EDT",
-    marca: "Versace",
-    genero: "Hombre",
-    tipo: "designer",
-    imagen: "img/eros.png",
-    imagenDetalle: "img/erosd.png",
-    decants: { "3":90,"5":100, "10":180 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Amber Oud Gold Edition",
-    marca: "Al Haramain",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/ag.png",
-    imagenDetalle: "img/agd.png",
-    decants: { "3":80,"5":110, "10":200 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-
-  {
-    nombre: "Vulcan Feu",
-    marca: "French Avenue",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/vulcan.png",
-    imagenDetalle: "img/vulcand.png",
-    decants: { "3":80,"5":100, "10":180 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Bharara King",
-    marca: "Bharara",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/v.png",
-    imagenDetalle: "img/vd.png",
-    decants: { "5":110, "10":200 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Hawas London",
-    marca: "rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hawasl.png",
-    imagenDetalle: "img/hawasld.png",
-    decants: { "3":90,"5":120, "10":200 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre: "Hawas Elixir",
-    marca: "rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hw.png",
-    imagenDetalle: "img/hwd.png",
-    decants: { "3":80,"5":100, "10":180 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-    {
-    nombre: "Hawas Kobra",
-    marca: "Rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hk.png",
-    imagenDetalle: "img/hkd.png",
-    decants: { "5":110, "10":200 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Hawas Fire",
-    marca: "Rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hf.png",
-    imagenDetalle: "img/hfd.png",
-    decants: { "5":100, "10":180 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Hawas ice",
-    marca: "Rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hawas.png",
-    imagenDetalle: "img/hawasd.png",
-    decants: { "3":60,"5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Hawas For Him",
-    marca: "Rasasi",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/hawasf.png",
-    imagenDetalle: "img/hawasfd.png",
-    decants: { "3":60,"5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Nitro Red Intensely",
-    marca: "Dumont",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/ni.png",
-    imagenDetalle: "img/nid.png",
-    decants: { "5":90, "10":160 },
-    precioEntero:"",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Nitro Red",
-    marca: "Dumont",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/n.png",
-    imagenDetalle: "img/nd.png",
-    decants: { "5":70, "10":120 },
-    precioEntero:"",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-  
-  {
-    nombre:"Clud De Nuit Untold",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/cu.png",
-    imagenDetalle: "img/cud.png",
-    decants: { "3":55,"5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  {
-    nombre:"Clud De Nuit Sillage",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/cds.png",
-    imagenDetalle: "img/cdsd.png",
-    decants: { "3":50,"5":70, "10":120 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-  
-  {
-    nombre:"Atlas",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/at.png",
-    imagenDetalle: "img/atd.png",
-    decants: { "5":100, "10":180 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre:"Asad",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/asad.png",
-    imagenDetalle: "img/asad.png",
-    decants: { "3":40,"5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre:"Vintage Radio",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/vr.png",
-    imagenDetalle: "img/vrd.png",
-    decants: { "3":55,"5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: true
-  },
-
-  {
-    nombre: "Khamrah Qahwa",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/kq.png",
-    imagenDetalle: "img/kqd.png",
-    decants: { "5":70, "10":120 },
-    precioEntero:"",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Khamrah",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/k.png",
-    imagenDetalle: "img/kd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero:"",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-   {
-    nombre: "Fakhar Black",
-    marca: "Lattfa",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/fk.png",
-    imagenDetalle: "img/fkd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero:"",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-  {
-    nombre: "Supremacy in Oud",
-    marca: "Afnan",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/supre.png",
-    imagenDetalle: "img/supred.png",
-    decants: { "3":55,"5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "9 PM",
-    marca: "Afnan",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/9pm.png",
-    imagenDetalle: "img/9pmd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "9 AM",
-    marca: "Afnan",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/9am.png",
-    imagenDetalle: "img/9amd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false  
-  },
-  {
-    nombre: "9 PM Rebel",
-    marca: "Afnan",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/9pmr.png",
-    imagenDetalle: "img/9pmrd.png",
-    decants: { "5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-  {
-    nombre: "Odyssey Artisto",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/oa.png",
-    imagenDetalle: "img/oad.png",
-    decants: { "5":80, "10":140 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-    {
-    nombre: "Odyssey Limoni",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/odl.png",
-    imagenDetalle: "img/odld.png",
-    decants: { "3":40,"5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Odyssey Mandarin Sky",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/sky.png",
-    imagenDetalle: "img/skyd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  },
-  {
-    nombre: "Oddyssey Aqua Men",
-    marca: "Armaf",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/oq.png",
-    imagenDetalle: "img/oqd.png",
-    decants: { "5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: false,
-    visible: false
-  },
-  {
-    nombre: "Salvo edp",
-    marca: "Maison Alhambra",
-    genero: "Hombre",
-    tipo: "arab",
-    imagen: "img/s.png",
-    imagenDetalle: "img/sd.png",
-    decants: { "3":40,"5":60, "10":100 },
-    precioEntero: "",
-    moneda: "MXN",
-    disponible: true,
-    visible: false
-  }
-];
-
-
-const grid = document.getElementById("grid");
-const modal = document.getElementById("modal");
-const modalContent = document.getElementById("modalContent");
-
-const money = (n,m)=>new Intl.NumberFormat("es-MX",{style:"currency",currency:m}).format(n);
-const sets = [
-
-];
-
-const setsGrid = document.getElementById("setsGrid");
-
-if(setsGrid){
-  setsGrid.innerHTML = sets.map(s => {
-    const descuento = Math.round(
-      (1 - s.precioAhora / s.precioAntes) * 100
-    );
-
-    const msg = encodeURIComponent(
-      `Hola, quiero el SET:\n${s.nombre}\nPrecio: ${money(s.precioAhora, s.moneda)}`
-    );
-
-    return `
-      <div class="set-card">
-        <div class="set-discount">-${descuento}%</div>
-        <img src="${s.imagen}" alt="${s.nombre}">
-        <div class="set-name">${s.nombre}</div>
-        <div class="set-old">${money(s.precioAntes, s.moneda)}</div>
-        <div class="set-new">${money(s.precioAhora, s.moneda)}</div>
-        <a class="set-btn" 
-           href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}"
-           target="_blank">
-          Pedir SET
-        </a>
-      </div>
-    `;
-  }).join("");
-}
-function showSkeletons(){
-  grid.innerHTML = Array.from({length: 6}).map(()=>`
-    <div class="skeleton">
-      <div class="skeleton-img"></div>
-      <div class="skeleton-text"></div>
-      <div class="skeleton-price"></div>
-    </div>
-  `).join("");
-}
-function cardHTML(p,i){
-  return `
-    <article class="card 
-      ${!p.disponible ? 'agotado' : ''} 
-      ${p.tipo === 'nicho' ? 'nicho' : ''}"
-      style="animation-delay:${i * 70}ms"
-      ${p.disponible ? `onclick="openDetail(${perfumes.indexOf(p)})"` : ''}>
-
-      ${
-        !p.disponible
-          ? `<div class="agotado-badge">
-              AGOTADO
-              ${p.disponibleHasta && timeLeft(p.disponibleHasta)
-                ? `<div style="font-size:10px;margin-top:2px;">
-                    Disponible en ${timeLeft(p.disponibleHasta)}
-                  </div>`
-                : ''}
-            </div>`
-          : ''
-      }
-
-
-
-      <div class="img">
-        <img src="${p.imagen}" alt="${p.nombre}">
-      </div>
-
-      <div class="content">
-        <div class="name">${p.nombre}</div>
-        <div class="price-from">
-          Desde ${money(p.decants[3], p.moneda)}
+  <main id="inicio">
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> EL ARTE DE ELEGIR TU ESENCIA</p>
+        <h1 id="heroTitle">Una fragancia.<br><em>Una forma de dejar huella.</em></h1>
+        <p class="hero-description">Explora aromas de diseñador, perfumería árabe y casas de nicho. Encuentra el que va contigo y elige cuánto quieres llevar.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalogo">Explorar fragancias <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#como-pedir">¿Cómo funciona? <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="hero-note-icon" aria-hidden="true">✳</span>
+          <span>Elige tu presentación y confirma tu pedido directamente por WhatsApp.</span>
         </div>
       </div>
-    </article>
-  `;
-}
 
-function renderGrid(){
-
-  const visibles = perfumes.filter(p => p.visible !== false);
-
-  const nicho = visibles.filter(p => p.tipo === "nicho");
-  const designer = visibles.filter(p => p.tipo === "designer");
-  const arabes = visibles.filter(p => p.tipo === "arab");
-
-  let html = "";
-
-  if(nicho.length){
-    html += `
-      <div class="separator-nicho">
-        <h3>PERFUMERÍA NICHO</h3>
-        <p>Alta perfumería • Exclusivos • Calidad superior</p>
+      <div class="hero-art" aria-label="Fragancia Layton de Parfums de Marly">
+        <div class="hero-art-orbit orbit-one"></div>
+        <div class="hero-art-orbit orbit-two"></div>
+        <div class="hero-art-label">SELECCIÓN<br><strong>ESSENZ</strong></div>
+        <img class="hero-perfume" src="img/Layton.webp" alt="Frasco de Layton de Parfums de Marly" fetchpriority="high">
+        <div class="hero-art-caption"><span>FRAGANCIAS QUE HABLAN POR TI</span><b>01 / 03</b></div>
       </div>
-      ${nicho.map((p,i)=>cardHTML(p,i)).join("")}
-    `;
-  }
 
-  if(designer.length){
-    html += `
-      <div class="separator">DISEÑADOR</div>
-      ${designer.map((p,i)=>cardHTML(p,i + nicho.length)).join("")}
-    `;
-  }
+      <div class="hero-bottom-line" aria-hidden="true"></div>
+    </section>
 
-  if(arabes.length){
-    html += `
-      <div class="separator">ÁRABES</div>
-      ${arabes.map((p,i)=>cardHTML(p,i + nicho.length + designer.length)).join("")}
-    `;
-  }
+    <section class="value-strip" aria-label="Ventajas de comprar en ESSENZ DECANTS">
+      <div class="value-item"><span class="value-icon">01</span><div><strong>Elige tu aroma</strong><small>Explora distintas familias</small></div></div>
+      <div class="value-divider" aria-hidden="true"></div>
+      <div class="value-item"><span class="value-icon">02</span><div><strong>Elige los mililitros</strong><small>Presentaciones por fragancia</small></div></div>
+      <div class="value-divider" aria-hidden="true"></div>
+      <div class="value-item"><span class="value-icon">03</span><div><strong>Haz tu pedido</strong><small>Atención directa por WhatsApp</small></div></div>
+    </section>
 
-  grid.innerHTML = html;
-}
+    <section class="catalog-section wrap" id="catalogo" aria-labelledby="catalogTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> EL CATÁLOGO</p>
+          <h2 id="catalogTitle">Encuentra tu <em>próxima esencia.</em></h2>
+          <p class="section-description">Una selección para distintos estilos, momentos y personalidades.</p>
+        </div>
+        <p class="catalog-count" id="catalogCount" aria-live="polite">Cargando fragancias…</p>
+      </div>
 
+      <div class="catalog-toolbar">
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Busca por fragancia o marca" autocomplete="off">
+          <kbd>⌕</kbd>
+        </label>
+        <div class="filter-list" role="group" aria-label="Filtrar por tipo de perfumería">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-button" type="button" data-filter="designer" aria-pressed="false">Diseñador</button>
+          <button class="filter-button" type="button" data-filter="arab" aria-pressed="false">Árabes</button>
+          <button class="filter-button" type="button" data-filter="nicho" aria-pressed="false">Nicho</button>
+        </div>
+      </div>
 
-showSkeletons();
+      <div class="catalog-grid" id="productGrid" aria-live="polite" aria-busy="true">
+        <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>No encontramos esa fragancia</h3>
+        <p>Prueba con otro nombre o cambia el filtro.</p>
+        <button class="button button-outline" id="clearFiltersButton" type="button">Limpiar búsqueda</button>
+      </div>
+    </section>
 
-setTimeout(()=>{
-  renderGrid();
-}, 300); // 0.9 segundos solo para prueba
+    <section class="editorial-band" aria-label="Descubre el catálogo ESSENZ">
+      <div class="editorial-inner wrap">
+        <span class="editorial-mark" aria-hidden="true">E.</span>
+        <p>El aroma correcto no necesita presentación.<br><em>Solo necesita ser tuyo.</em></p>
+        <a href="#catalogo" class="editorial-link">Descubrir catálogo <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-setInterval(()=>{
-  let updated = false;
+    <section class="reviews-section wrap" id="experiencias" aria-labelledby="reviewsTitle">
+      <div class="section-heading reviews-heading">
+        <div>
+          <p class="eyebrow"><span></span> EXPERIENCIAS ESSENZ</p>
+          <h2 id="reviewsTitle">Lo que dicen <em>nuestros clientes.</em></h2>
+          <p class="section-description">Experiencias compartidas por personas que ya hicieron su pedido.</p>
+        </div>
+        <span class="reviews-count" id="reviewsCount">16 experiencias</span>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
 
-  perfumes.forEach(p=>{
-    if(!p.disponible && p.disponibleHasta){
-      if(new Date(p.disponibleHasta) <= new Date()){
-        p.disponible = true;
-        delete p.disponibleHasta;
-        updated = true;
-      }
-    }
-  });
+    <section class="how-section" id="como-pedir" aria-labelledby="howTitle">
+      <div class="wrap how-inner">
+        <div class="how-intro">
+          <p class="eyebrow"><span></span> SIMPLE Y DIRECTO</p>
+          <h2 id="howTitle">Tu siguiente aroma,<br><em>en tres pasos.</em></h2>
+          <p>Arma tu selección con las fragancias y presentaciones que más te gusten. Nosotros recibimos tu pedido por WhatsApp.</p>
+        </div>
+        <div class="how-steps">
+          <article class="how-step"><span>01</span><div><h3>Explora</h3><p>Busca una fragancia y entra a ver sus presentaciones disponibles.</p></div></article>
+          <article class="how-step"><span>02</span><div><h3>Selecciona</h3><p>Elige los mililitros y agrega uno o varios decants a tu selección.</p></div></article>
+          <article class="how-step"><span>03</span><div><h3>Confirma</h3><p>Envía tu selección por WhatsApp para continuar con tu pedido.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  if(updated) renderGrid();
-}, 60000); // revisa cada 1 minuto
-
-let selectedIndex = null;
-
-function openDetail(i){
-  vibrate();
-  const p = perfumes[i];
-  selectedIndex = i;
-
-  if(!p.disponible){
-    modalContent.innerHTML = `
-      <h2>${p.nombre}</h2>
-      <p class="muted">Producto agotado</p>
-      <p style="margin-top:10px;color:var(--muted)">
-        Escríbeme para saber cuándo vuelve.
-      </p>
-    `;
-    modal.classList.add("show");
-    return;
-  }
-
-  modalContent.innerHTML = `
-    <h2>${p.nombre}</h2>
-    <p class="muted">${p.marca} • ${p.genero}</p>
-
-    <img src="${p.imagenDetalle}" class="detail-img" alt="${p.nombre}"
-         onclick="openImage('${p.imagenDetalle}')">
-
-    <h3>Selecciona ml</h3>
-    <div class="ml-options">
-      ${Object.keys(p.decants).map(ml=>`
-        <button id="ml-${ml}" onclick="selectML(${ml})">${ml} ml</button>
-      `).join("")}
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="brand footer-brand" href="#inicio" aria-label="ESSENZ DECANTS, volver al inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 36.5 13v14L20 36.5 3.5 27V13L20 3.5Z" stroke="currentColor" stroke-width="1.2"/><path d="M13 27V13h3.2l7.6 9.1V13H27v14h-3.1l-7.7-9.2V27H13Z" fill="currentColor"/></svg></span>
+        <span class="brand-wordmark"><strong>ESSENZ</strong><small>DECANTS</small></span>
+      </a>
+      <p>Una buena fragancia se recuerda.<br><em>Encuentra la tuya.</em></p>
+      <a class="footer-contact" id="footerWhatsApp" href="https://wa.me/527671033923" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
+    <div class="wrap footer-bottom"><span>© <span id="currentYear">2026</span> ESSENZ DECANTS. Todos los derechos reservados.</span><a href="#inicio">Volver arriba ↑</a></div>
+  </footer>
 
-    <div class="prices">
-      <div id="selectedPrice" class="price-decants">Selecciona un tamaño</div>
-      <div class="price-full">Entero: ${money(p.precioEntero,p.moneda)}</div>
-    </div>
+  <a class="whatsapp-float" id="floatingWhatsApp" href="https://wa.me/527671033923" target="_blank" rel="noopener noreferrer" aria-label="Contactar a ESSENZ DECANTS por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2L3 20l1.1-4.9A8.2 8.2 0 1 1 20.2 11.8Z"/><path d="M8.4 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2.1.3 0 .5l-.4.5c-.1.2-.2.3 0 .5.3.6.8 1.1 1.4 1.5.5.3.8.4 1 .3.2-.1.6-.7.8-.9.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.4s-.1.9-.6 1.3c-.4.4-1 .6-1.6.5-.7-.1-1.6-.5-2.6-1.1-1.3-.8-2.2-2-2.5-2.4-.3-.4-.8-1.1-.8-1.9 0-.7.4-1.1.6-1.3Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 
-    <a id="waBtn" class="btn disabled">Pedir por WhatsApp</a>
-  `;
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden";
+  <!-- Modal de detalle de fragancia -->
+  <div class="dialog-backdrop" id="productDialog" hidden>
+    <section class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogProductName" aria-describedby="dialogProductBrand">
+      <button class="icon-button dialog-close" id="closeProductDialog" type="button" aria-label="Cerrar detalle">×</button>
+      <div class="dialog-layout" id="dialogContent"></div>
+    </section>
+  </div>
 
-}
+  <!-- Panel de selección / carrito -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header"><div><p class="eyebrow">TU PEDIDO</p><h2 id="cartTitle">Mi selección <span id="drawerCount">(0)</span></h2></div><button class="icon-button" id="closeCartButton" type="button" aria-label="Cerrar selección">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty"><span aria-hidden="true">✳</span><h3>Tu selección comienza aquí</h3><p>Agrega las fragancias que te gustaría pedir.</p><button class="button button-outline" id="continueShoppingButton" type="button">Explorar fragancias</button></div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="cart-total"><span>Total estimado</span><strong id="cartTotal">$0.00</strong></div>
+        <p>El pedido se enviará por WhatsApp para confirmar disponibilidad y detalles.</p>
+        <a class="button button-primary button-full" id="checkoutButton" href="#" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="clear-cart-button" id="clearCartButton" type="button">Vaciar selección</button>
+      </div>
+    </aside>
+  </div>
 
+  <!-- Visor de imágenes de reseñas y fotografías -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="icon-button lightbox-close" id="closeLightbox" type="button" aria-label="Cerrar imagen">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Imagen anterior">‹</button>
+    <img id="lightboxImage" src="" alt="Imagen ampliada">
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Imagen siguiente">›</button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
 
-function closeDetail(){
-  modal.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
-modal.addEventListener("click", e => {
-  if(e.target === modal){
-    closeDetail();
-  }
-});
-
-
-function selectML(ml){
-  vibrate();
-  const p = perfumes[selectedIndex];
-  document.querySelectorAll(".ml-options button").forEach(b=>b.classList.remove("active"));
-  document.getElementById(`ml-${ml}`).classList.add("active");
-
-  const price = p.decants[ml];
-  document.getElementById("selectedPrice").textContent =
-    `${ml} ml — ${money(price,p.moneda)}`;
-
-  const msg = encodeURIComponent(
-    `Hola, quiero:\n${p.nombre}\n${ml} ml\nPrecio: ${money(price,p.moneda)}`
-  );
-
-  const btn = document.getElementById("waBtn");
-  btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-  btn.classList.remove("disabled");
-}
-
-function openImage(src){
-  imgViewerContent.src = src;
-  imgViewer.classList.add("show");
-}
-function closeImage(){
-  imgViewer.classList.remove("show");
-}
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape") closeImage();
-});
-function vibrate(){
-  if(navigator.vibrate) navigator.vibrate(20);
-}
-function timeLeft(date){
-  const diff = new Date(date) - new Date();
-  if(diff <= 0) return null;
-
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor(diff % 86400000 / 3600000);
-  const m = Math.floor(diff % 3600000 / 60000);
-
-  return `${d}d ${h}h ${m}m`;
-}
-
-
-
-</script>
-<!-- ===== WHATSAPP FLOTANTE ===== -->
-<a class="wa-fixed"
-   href="https://wa.me/527671033923"
-   target="_blank">
-  WhatsApp
-</a>
-
-<section class="wrap" id="resenas">
-  <h2 style="text-align:center;margin-bottom:14px;">
-    ⭐ Opiniones de clientes
-  </h2>
-
-  <p class="muted" style="text-align:center;margin-bottom:20px;">
-    Reseñas reales de clientes que ya compraron
-  </p>
-
-  <div class="grid" id="resenasGrid"></div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer">
-  <p>© 2025 Perfumería</p>
-  <p class="muted">Productos originales • Envíos a todo Altamirano</p>
-</footer>
-<script>
-const resenas = [
-    "resenas/r1.jpg",
-  "resenas/r2.jpg",
-  "resenas/r3.jpg",
-  "resenas/r4.jpg",
-  "resenas/r5.jpg",
-  "resenas/r6.jpg",
-  "resenas/r7.jpg",
-  "resenas/r8.jpg",
-  "resenas/r9.jpg",
-  "resenas/r10.jpg",
-  "resenas/r11.jpg",
-  "resenas/r12.jpg",
-  "resenas/r13.jpg",
-  "resenas/r14.jpg",
-  "resenas/r15.jpg",
-  "resenas/r16.jpg"
-];
-
-const resenasGrid = document.getElementById("resenasGrid");
-
-if(resenasGrid){
-  resenasGrid.innerHTML = resenas.map(img => `
-    <div class="review-card" onclick="openImage('${img}')">
-      <img src="${img}" alt="Reseña de cliente">
-    </div>
-  `).join("");
-}
-</script>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
